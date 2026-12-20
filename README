@@ -1,0 +1,46 @@
+Included here is everything you need to host PressReleased
+
+
+
+If you plan to run it in docker like i do, the image you generate should end up around 550mb
+
+
+
+due to it needing node.js 18 (which docker will download itself in the build process).
+
+
+
+A quickstart.md file is provided with brief instructions to get the server going should you need it.
+
+
+
+Reuters articles need one optional extra step: a free Cloudflare WARP tunnel. See "Optional: Reuters support" at the bottom of quickstart.md.
+
+
+
+I have personally tested and verified PressReleased works with hundreds of the most well known paywalled news media sites
+
+
+
+from around the world. That being said... those sites may change their architecture in the future and this may break PressReleased.
+
+
+
+Keep Reading the news and remain informed on what's going on in the world
+
+
+
+
+
+PressReleased is created by AbsoluteXYZero, inspired and built on Magnolia1234’s BypassPaywallsClean browser extension and Danny-Dasilva's CycleTLS
+
+
+
+Licensed under the MIT License because why the fuck not... See LICENSE for details.
+
+
+
+Join the discord if you have any questions, desire to contribute to the project, or just want to hang out.
+
+https://discord.gg/fn33a5mq8w
+

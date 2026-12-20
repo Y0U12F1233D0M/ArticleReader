@@ -1,0 +1,28 @@
+{
+  "name": "pressreleased",
+  "version": "5.0.0",
+  "description": "Releasing the News Kraken",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "cycletls": "^2.0.5",
+    "dompurify": "^3.0.6",
+    "express": "^4.18.2",
+    "jsdom": "^23.0.0",
+    "tlsclientwrapper": "^4.1.2"
+  },
+  "optionalDependencies": {
+    "httpcloak": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "",
+  "license": "MIT"
+}

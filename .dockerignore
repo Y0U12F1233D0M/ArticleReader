@@ -1,0 +1,9 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.env
+*.md
+.DS_Store
+# [ZeroLabs] 2026-10-15 4:20 PM - added: keep WARP private key out of images (see also: server.js)
+data

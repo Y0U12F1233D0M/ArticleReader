@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Releasing the News Kraken">
+    <meta name="theme-color" content="#1a73e8">
+
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏴‍☠️</text></svg>">
+
+    <title>Press🏴‍☠️Released - ️Releasing the News Kraken</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Press<span style="-webkit-text-fill-color: initial !important;">🏴‍☠️</span>Released</h1>
+                <p class="subtitle">Releasing the News Kraken</p>
+            </div>
+        </header>
+
+        <!-- Main Input Section -->
+        <main class="main">
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <input
+                        type="url"
+                        id="urlInput"
+                        class="url-input"
+                        placeholder="Paste article URL here (e.g., nytimes.com/article/...)"
+                        aria-label="Article URL"
+                    >
+                    <button id="fetchBtn" class="fetch-btn" aria-label="Fetch article">
+                        <span class="btn-text">Get Article</span>
+                        <span class="btn-loading" style="display: none;">
+                            <span class="spinner"></span> Loading...
+                        </span>
+                    </button>
+                </div>
+
+                <div class="bypass-modes">
+                    <div class="mode-header">
+                        <label class="mode-label">Paywall Bypass Mode:</label>
+                    </div>
+                    <div class="mode-buttons">
+                        <button class="mode-btn active" data-mode="standard" title="Sail the high seas">
+                            PressRelease
+                        </button>
+                        <button class="mode-btn" data-mode="reader" title="Extract clean article text">
+                            Reader
+                        </button>
+                    </div>
+                </div>
+
+                <div class="archive-options">
+                    <p class="archive-label">Or try these alternative services:</p>
+                    <div class="archive-buttons">
+                        <button class="archive-btn" data-service="archive.today" title="Find or create Archive.today snapshot">
+                            Archive.today
+                        </button>
+                        <button class="archive-btn" data-service="archive.org" title="Wayback Machine">
+                            Archive.org
+                        </button>
+                        <button class="archive-btn" data-service="unwall.app" title="Open in UnWall (reads the page in your browser)">
+                            UnWall
+                        </button>
+                    </div>
+                </div>
+
+            <div class="status-bar">
+                <span id="queueStatus">Queue: idle</span>
+                <span id="rulesUpdateInfo">Bypass Paywalls Clean rules last updated: checking...</span>
+            </div>
+
+            <!-- Status Message -->
+            <div id="statusMessage" class="status-message" style="display: none;">
+                <div class="status-content"></div>
+            </div>
+
+            <!-- [ZeroLabs] 2026-11-25 1:42 PM - added: other outlets panel for failed fetches -->
+            <div id="otherOutlets" class="other-outlets" style="display: none;">
+                <p class="other-outlets-label">Other outlets with the same story:</p>
+                <div id="otherOutletsList" class="other-outlets-list"></div>
+            </div>
+
+            <!-- Article Display -->
+            <div id="articleDisplay" class="article-display" style="display: none;">
+                <div class="article-header">
+                    <h2>📰 Article Content</h2>
+                    <div class="article-actions">
+                        <button id="openOriginalBtn" class="action-btn" title="Open original article in new tab">
+                            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+                                <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+                            </svg>
+                            Original
+                        </button>
+                        <button id="clearBtn" class="action-btn" title="Clear and start over">
+                            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+                            </svg>
+                            Clear
+                        </button>
+                        <button id="darkModeBtn" class="action-btn dark-mode-btn" title="Toggle dark mode for article">
+                            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+                            </svg>
+                            <span id="darkModeLabel">Dark</span>
+                        </button>
+
+                        <!-- Text Size Controls -->
+                        <div class="text-size-controls">
+                            <button id="decreaseTextBtn" class="action-btn text-size-btn" title="Decrease text size">
+                                A-
+                            </button>
+                            <span id="textSizeIndicator" class="text-size-indicator">100%</span>
+                            <button id="increaseTextBtn" class="action-btn text-size-btn" title="Increase text size">
+                                A+
+                            </button>
+                            <button id="resetTextBtn" class="action-btn text-size-btn" title="Reset text size">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-meta" id="articleMeta"></div>
+                <iframe id="articleFrame" class="article-frame" sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Created by AbsoluteXYZero, inspired and built on Magnolia1234’s BypassPaywallsClean browser extension and Danny-Dasilva's CycleTLS</p>
+            <p>⚠️ For educational purposes only. Respect content creators and consider subscribing to publications you read regularly.</p>
+        </footer>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
